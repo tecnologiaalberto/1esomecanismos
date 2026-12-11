@@ -23,7 +23,7 @@ header .header-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:
 </head>
 <body>
 <section id="authGate" style="max-width:440px;margin:60px auto;padding:24px" class="panel"><h1>Poleas Menesianas</h1><p>Accede con la cuenta facilitada por tu profesor.</p><form id="authForm" style="display:grid;gap:14px"><label>Correo electrónico<input style="width:100%;padding:10px" id="email" type="email" autocomplete="username" required></label><label>Contraseña<input style="width:100%;padding:10px" id="password" type="password" autocomplete="current-password" required></label><button class="primary" id="loginButton" disabled>Entrar</button></form><button id="retrySession" type="button" hidden>Cerrar sesión y reintentar</button><p id="authStatus" role="status">Conectando con Firebase…</p></section><div id="game" hidden>
-<header><div><span aria-hidden="true">⚙</span> Poleas Menesianas</div><small>Taller de inventores</small><div class="header-actions"><button type="button" class="compact" id="resetProgress">Borrar todo y empezar de cero</button><button type="button" class="compact" id="guideOpen">Guía de retos</button><button type="button" class="compact" id="sound" aria-pressed="false">Sonido apagado</button></div><button id="logout" type="button">Cerrar sesión</button><small id="account"></small></header>
+<header><div><span aria-hidden="true">⚙</span> Poleas Menesianas</div><small>Taller de inventores</small><div class="header-actions"><button type="button" class="compact" id="resetProgress">Borrar todo y empezar de cero</button><button type="button" class="compact" id="guideOpen">Guía de retos</button><button type="button" class="compact" id="sound" aria-pressed="false">Sonido apagado</button></div><button id="logout" type="button">Cerrar sesión</button><small id="account"></small><small id="syncStatus" role="status">Conectando…</small></header>
 <main>
 <div class="hero"><div class="eyebrow" id="challengeRank">Aprendiz de mecánica · Reto 1 de 3</div><h1 id="challengeTitle">Polea y correa</h1><p id="challengeGoal">Haz que la polea conducida gire <strong>el doble de rápido</strong> que la motriz y <strong>en el mismo sentido</strong>.</p></div>
 <div class="challenge-nav" role="navigation" aria-label="Retos del taller"><a id="link1" href="?reto=1" aria-current="page">1 · Polea y correa</a><a id="link2" aria-disabled="true">2 · Ruedas de fricción</a><a id="link3" aria-disabled="true">3 · Engranajes</a><a id="link4" aria-disabled="true">4 · Torno</a><a id="link5" aria-disabled="true">5 · Piñón y cremallera</a><a id="link6" aria-disabled="true">6 · Tornillo y tuerca</a></div>
@@ -107,7 +107,7 @@ header .header-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:
 </div><script>setTimeout(()=>{const e=document.getElementById("authStatus");if(e.textContent==="Conectando con Firebase…")e.textContent="No se ha podido iniciar Firebase. Comprueba Internet o el bloqueo de scripts de Google.";},12000);</script><script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
-import {getDatabase,ref,get,set,remove,child} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js';
+import {getDatabase,ref,get,set,remove,child,onValue,runTransaction} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js';
 const app=initializeApp({apiKey:'AIzaSyBf9DQJOGwj9uvrd0dUDvMOfEXl9tXWTsE',authDomain:'mecanismos-24958.firebaseapp.com',databaseURL:'https://mecanismos-24958-default-rtdb.europe-west1.firebasedatabase.app',projectId:'mecanismos-24958',storageBucket:'mecanismos-24958.firebasestorage.app',messagingSenderId:'326917309857',appId:'1:326917309857:web:1b16cc2750151aeac0b7e0'});
 const auth=getAuth(app), db=getDatabase(app), el=id=>document.getElementById(id);
 let initialized=false, queue=Promise.resolve(), failed=false, busy=0;
@@ -124,7 +124,7 @@ const gl = canvas.getContext('webgl', {antialias:true, alpha:true});
 const challengeNames = ['Polea y correa','Ruedas de fricción','Engranajes','Torno','Piñón y cremallera','Tornillo y tuerca'];
 const keyFor = id => 'poleas-menesianas.reto' + id + '.v1';
 function returnToFirstChallenge(){location.replace('?reto=1');}
-function enqueue(operation){busy++;const job=queue.then(operation);queue=job.then(()=>{busy--;failed=false;},()=>{busy--;failed=true;message('Error al guardar. No cierres la página; vuelve a intentar guardar o recarga para recuperar el último progreso confirmado.','bad');});return job;}
+function enqueue(operation){busy++;el("syncStatus").textContent="Guardando…";const job=queue.then(operation);queue=job.then(()=>{busy--;failed=false;el("syncStatus").textContent="Progreso guardado";},()=>{busy--;failed=true;el("syncStatus").textContent="Error de guardado";message('Error al guardar. No cierres la página; vuelve a intentar guardar o recarga para recuperar el último progreso confirmado.','bad');});return job;}
 $('resetProgress').onclick=()=>{$('resetProgressDialog').returnValue='cancel';$('resetProgressDialog').showModal();};
 $('resetProgressDialog').addEventListener('close',async()=>{if($('resetProgressDialog').returnValue!=='reset')return;try{await enqueue(()=>remove(root));returnToFirstChallenge();}catch{}});
 $('logout').onclick=async()=>{await queue;if(failed)return;await signOut(auth);};
@@ -352,7 +352,7 @@ function save() {
       ...(winch ? {drum:number('drum'),winding:number('winding')} : {}),
       ...(gears ? {driver:number('d1'),driven:number('d2'),idler:number('idler')} : {})};
     const key=storageKey.replaceAll('.','_');progress[key]=record;
-    enqueue(()=>set(child(root,key),record)).catch(()=>{});
+    enqueue(()=>runTransaction(child(root,key),old=>{if(!old)return record;if(hasGrade(old)){if(!hasGrade(record))return old;return {...old,understood:old.understood===true||record.understood===true};}if(hasGrade(record))return record;return (old.attempts||0)>record.attempts?old:record;},{applyLocally:false})).catch(()=>{});
   } catch {}
 }
 
@@ -1039,6 +1039,23 @@ function frame(now) {
     frame.lastState=state;
   }
   requestAnimationFrame(frame);
+let previousRemote = {...progress};
+let reloadPending=false;
+onValue(root,snapshot=>{
+  const incoming=snapshot.val()||{};
+  const key=storageKey.replaceAll('.','_');
+  const changed=JSON.stringify(incoming[key]||null)!==JSON.stringify(progress[key]||null);
+  const reset=Object.keys(previousRemote).some(k=>!(k in incoming));
+  previousRemote=incoming;
+  progress=incoming;
+  updateLevelProgress();
+  if(!busy&&!failed) $('syncStatus').textContent='Sincronizado con Firebase';
+  if((changed||reset||challenge>unlockedThrough())&&!reloadPending){
+    reloadPending=true;
+    queue.then(()=>{if(!failed)location.replace(reset?'?reto=1':location.href);else reloadPending=false;});
+  }
+},error=>{$('syncStatus').textContent='Error de sincronización: '+(error.code||error.message);});
+onValue(ref(db,'.info/connected'),snapshot=>{if(!snapshot.val())$('syncStatus').textContent='Sin conexión con Firebase';else if(!busy&&!failed)$('syncStatus').textContent='Conectado a Firebase';});
 }
 
 if ((friction || linear) && grade===null) resetMontage();
@@ -1080,6 +1097,23 @@ updateLevelProgress();
 if (grade!==null) showResult();
 updateDisplay();
 requestAnimationFrame(frame);
+let previousRemote = {...progress};
+let reloadPending=false;
+onValue(root,snapshot=>{
+  const incoming=snapshot.val()||{};
+  const key=storageKey.replaceAll('.','_');
+  const changed=JSON.stringify(incoming[key]||null)!==JSON.stringify(progress[key]||null);
+  const reset=Object.keys(previousRemote).some(k=>!(k in incoming));
+  previousRemote=incoming;
+  progress=incoming;
+  updateLevelProgress();
+  if(!busy&&!failed) $('syncStatus').textContent='Sincronizado con Firebase';
+  if((changed||reset||challenge>unlockedThrough())&&!reloadPending){
+    reloadPending=true;
+    queue.then(()=>{if(!failed)location.replace(reset?'?reto=1':location.href);else reloadPending=false;});
+  }
+},error=>{$('syncStatus').textContent='Error de sincronización: '+(error.code||error.message);});
+onValue(ref(db,'.info/connected'),snapshot=>{if(!snapshot.val())$('syncStatus').textContent='Sin conexión con Firebase';else if(!busy&&!failed)$('syncStatus').textContent='Conectado a Firebase';});
 }
 </script>
 </body>

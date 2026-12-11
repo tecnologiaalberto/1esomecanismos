@@ -1,0 +1,17 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "directorio": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email === 'albertop@menesianos.org'"
+    },
+    "alumnos": {
+      ".read": "auth != null && auth.token.email === 'albertop@menesianos.org'",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid && root.child('directorio').child($uid).child('active').val() === true",
+        ".write": "auth != null && (auth.token.email === 'albertop@menesianos.org' || (auth.uid === $uid && root.child('directorio').child($uid).child('active').val() === true))"
+      }
+    }
+  }
+}

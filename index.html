@@ -1,0 +1,1021 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poleas Menesianas · Taller de inventores</title>
+<style>
+:root{color-scheme:dark;--bg:#111320;--panel:#1b2034;--line:#333b55;--text:#f7f5ff;--muted:#bbbfd6;--yellow:#ffcc65;--mint:#69ecce;--pink:#ffa4a6}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 32% 0,#25203a,var(--bg) 58%);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+main,header{width:min(1280px,94%);margin:auto}header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0;border-bottom:1px solid var(--line);font-weight:850}header span{color:var(--yellow)}header small{color:var(--muted)}
+.hero{padding:24px 0 17px}.eyebrow{color:var(--mint);letter-spacing:.13em;font-size:.73rem;font-weight:850;text-transform:uppercase}h1,h2,p{margin:0}h1{font-size:clamp(2rem,4vw,3.8rem);line-height:1.04;letter-spacing:-.05em;margin:5px 0 9px}h2{font-size:1.2rem}p{color:var(--muted)}strong{color:var(--text)}
+.grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(290px,1fr);gap:16px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden}.pad{padding:17px}.bar,.actions,.stats{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.bar{justify-content:space-between}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}.stats div{padding:10px 12px;border-right:1px solid var(--line);color:var(--muted);font-size:.77rem}.stats div{overflow-wrap:anywhere}.stats strong{display:block;color:var(--mint);font-size:1.05rem;font-variant-numeric:tabular-nums}.stats div:last-child{border:0}
+.stage{position:relative;background:radial-gradient(ellipse at 50% 40%,#343657,#1b2037 66%,#15192a);overflow:hidden}canvas{display:block;width:100%;height:clamp(275px,37vw,435px);touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.tag{position:absolute;top:11px;background:#15192a;color:var(--yellow);padding:3px 9px;border-radius:20px;font-size:.75rem;font-weight:800;pointer-events:none}.tag.left{left:12px}.tag.right{right:12px;color:var(--mint)}.camera{padding:9px 14px;border-top:1px solid var(--line)}.camera span{font-size:.8rem;color:var(--muted);margin-right:auto}
+button,select{background:#292f48;color:var(--text);border:1px solid #495473;border-radius:10px;padding:9px 11px;font:inherit;font-weight:700;min-height:42px}button{cursor:pointer}button:hover:enabled{filter:brightness(1.2)}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:3px}button:disabled,select:disabled,input:disabled{opacity:.55;cursor:default}.primary{background:var(--yellow);color:#251c24;border-color:transparent}.run{background:var(--mint);color:#11252a;border-color:transparent}.compact{min-height:36px;padding:5px 9px;font-size:.85rem}
+fieldset{border:0;margin:0;padding:0;min-width:0}.settings{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.settings label{font-size:.8rem;color:var(--muted)}.settings select{display:block;width:100%;margin-top:4px}.range{display:block;margin:10px 0 13px;color:var(--muted);font-size:.85rem}.range input{display:block;width:100%;accent-color:var(--mint)}.feedback{min-height:3em;font-size:.88rem;margin:11px 0;color:var(--muted)}.good{color:var(--mint)}.bad{color:var(--pink)}details{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}summary{cursor:pointer;color:var(--yellow);font-weight:750}details p{font-size:.87rem;margin-top:6px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:13px 0 22px}nav button{font-size:.8rem;text-align:left}nav button[aria-current]{border-color:var(--mint);color:var(--mint)}nav small{display:block;color:var(--muted)}dialog{width:min(465px,92vw);background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:20px}dialog::backdrop{background:#080a14bb}dialog p{margin:9px 0 17px}.quiz{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}.quiz button{margin:6px 0;width:100%;text-align:left}[hidden]{display:none!important}.warning{position:absolute;inset:30% 10% auto;text-align:center}.progress{height:5px;background:#30374e}.progress div{height:100%;background:var(--mint);transition:width .15s}
+@media(max-width:770px){.grid{grid-template-columns:1fr}header small{display:none}.stage canvas{height:clamp(255px,54vw,360px)}nav button{padding:6px;font-size:.72rem}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.challenge-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.challenge-nav a{color:var(--muted);text-decoration:none;padding:5px 10px;border:1px solid var(--line);border-radius:8px;font-size:.81rem;font-weight:750}.challenge-nav a[aria-current]{color:var(--mint);border-color:var(--mint)}.challenge-nav a[aria-disabled=true]{opacity:.55;cursor:default}.next-challenge{display:inline-block;margin-top:12px;padding:8px 12px;border-radius:8px;background:var(--mint);color:#11252a;font-weight:800;text-decoration:none}.contact-status{margin:0 0 8px;font-weight:750;font-size:.85rem;color:var(--mint)}
+</style>
+</head>
+<body>
+<header><div><span aria-hidden="true">⚙</span> Poleas Menesianas</div><small>Taller de inventores</small><button type="button" class="compact" id="sound" aria-pressed="false">Sonido apagado</button></header>
+<main>
+<div class="hero"><div class="eyebrow" id="challengeRank">Aprendiz de mecánica · Reto 1 de 3</div><h1 id="challengeTitle">Polea y correa</h1><p id="challengeGoal">Haz que la polea conducida gire <strong>el doble de rápido</strong> que la motriz y <strong>en el mismo sentido</strong>.</p></div>
+<div class="challenge-nav" role="navigation" aria-label="Retos del taller"><a id="link1" href="?reto=1" aria-current="page">1 · Polea y correa</a><a id="link2" aria-disabled="true">2 · Ruedas de fricción</a><a id="link3" aria-disabled="true">3 · Engranajes</a><a id="link4" aria-disabled="true">4 · Torno</a><a id="link5" aria-disabled="true">5 · Piñón y cremallera</a><a id="link6" aria-disabled="true">6 · Tornillo y tuerca</a></div>
+<div class="grid">
+<section class="panel" aria-labelledby="bench">
+<div class="bar pad"><h2 id="bench">Banco de pruebas</h2><span class="eyebrow" id="runState">En reposo</span></div>
+<div class="stage"><canvas id="scene" tabindex="0" aria-label="Banco de poleas en 3D. Arrastra la manivela para girarla. Arrastra el fondo para mover la cámara. Usa las flechas izquierda y derecha para girar la manivela con el teclado."></canvas><span class="tag left" id="leftTag">Motriz</span><span class="tag right" id="rightTag">Conducida</span><p class="warning" id="graphicsError" hidden>Este navegador no ha podido activar WebGL. Puedes hacer la prueba con los controles y los medidores.</p></div>
+<div class="actions camera"><span>Arrastra la manivela dorada o gira la cámara desde el fondo</span><button class="compact" id="viewLeft" aria-label="Girar cámara a la izquierda">↶</button><button class="compact" id="viewRight" aria-label="Girar cámara a la derecha">↷</button><button class="compact" id="zoomOut" aria-label="Alejar cámara">−</button><button class="compact" id="zoomIn" aria-label="Acercar cámara">+</button><button class="compact" id="viewReset">Centrar</button></div>
+<div class="stats"><div><span id="inputMetric">Motriz</span><strong id="rpm1">0 rpm</strong><span id="turns1">0,00 vueltas</span></div><div><span id="outputMetric">Conducida</span><strong id="rpm2">0 rpm</strong><span id="turns2">0,00 vueltas</span></div><div>Intentos<strong id="tries">0</strong><span id="time">00:00</span></div><div>Nota del reto<strong id="grade">—</strong><span>Sobre 10</span></div></div>
+<div class="progress" role="progressbar" aria-label="Medición de una vuelta completa" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="measure"><div style="width:0%"></div></div>
+</section>
+<section class="panel pad">
+<h2>Ajusta el montaje</h2>
+<fieldset id="setup">
+<div class="settings">
+<label id="driverControl"><span id="driverLabel">Diámetro motriz</span><select id="d1"><option value="5">5 cm</option><option value="10" selected>10 cm</option><option value="15">15 cm</option></select></label>
+<label id="drivenControl"><span id="drivenLabel">Diámetro conducida</span><select id="d2"><option value="5">5 cm</option><option value="10" selected>10 cm</option><option value="15">15 cm</option></select></label>
+<label id="threadPitchControl" hidden>Paso de rosca<select id="threadPitch"><option value="0.5">0,5 mm</option><option value="1" selected>1 mm</option><option value="1.5">1,5 mm</option><option value="2">2 mm</option></select></label>
+<label id="threadStartsControl" hidden>Entradas de la rosca<select id="threadStarts"><option value="1">1 entrada</option><option value="2">2 entradas</option><option value="3">3 entradas</option><option value="4">4 entradas</option></select></label>
+<label id="pitchControl" hidden>Paso entre dientes<select id="rackPitch"><option value="0.5">0,5 cm</option><option value="0.75">0,75 cm</option><option value="1" selected>1 cm</option><option value="1.5">1,5 cm</option></select></label>
+<label id="drumControl" hidden>Perímetro del tambor<select id="drum"><option value="6">6 cm</option><option value="8" selected>8 cm</option><option value="10">10 cm</option><option value="12">12 cm</option><option value="15">15 cm</option></select></label>
+<label id="windingControl" hidden>Salida de la cuerda<select id="winding"><option value="-1">Por la izquierda</option><option value="1">Por la derecha</option></select></label>
+<label id="beltControl">Correa<select id="belt"><option value="1">Recta</option><option value="-1">Cruzada</option><option value="0">Sin correa</option></select></label>
+<label>Giro de entrada<select id="direction"><option value="1">Horario</option><option value="-1">Antihorario</option></select></label>
+<label id="idlerControl" hidden>Montaje<select id="idler"><option value="0">Dos engranajes</option><option value="1">Con rueda intermedia</option></select></label>
+<label id="tractionControl" hidden>Adherencia<select id="traction"><option value="1">Contacto firme</option><option value="0.7">Con deslizamiento</option></select></label>
+</div>
+<label class="range" id="gapControl" hidden>Separación entre bordes <strong id="gapLabel">2 cm</strong><input type="range" id="gap" min="0" max="4" step="1" value="2"></label>
+<p id="contactStatus" class="contact-status" hidden>Ruedas separadas</p>
+<label class="range">Velocidad automática <strong id="speedLabel">30 rpm</strong><input type="range" id="speed" min="15" max="60" step="5" value="30"></label>
+<div class="actions"><button id="play" class="run">▶ Arrancar</button><button id="step" title="Girar la manivela 90 grados">Girar ¼ de vuelta</button></div>
+</fieldset>
+<p id="feedback" class="feedback" role="status">Prueba el montaje. Completa una vuelta de la motriz antes de entregar.</p>
+<button id="reset" class="compact">Reiniciar montaje</button> <button id="submit" class="primary" disabled>Entregar intento</button>
+<details><summary>Cómo funciona y pistas</summary><div id="hints"><p>La motriz arrastra la correa y la correa mueve la conducida. Si no resbala, las dos poleas recorren la misma distancia por el borde.</p><p><strong>Velocidad de salida = velocidad de entrada × diámetro motriz ÷ diámetro conducido.</strong> Con la correa recta, ambas giran en el mismo sentido. Al cruzarla, el giro de salida se invierte.</p><p>Compara los cuentavueltas. Con una vuelta completa de la motriz deberías observar dos vueltas en la conducida, con la misma flecha de giro.</p></div></details>
+<div class="quiz" id="quiz" hidden>
+<h2>Pregunta de comprensión</h2><p id="quizQuestion">¿Por qué la polea conducida pequeña da más vueltas?</p>
+<div id="quizChoices"><button data-correct="false">Porque la correa recorre más centímetros en la polea pequeña.</button><button data-correct="true">Porque la misma longitud de correa equivale a más vueltas en un borde más pequeño.</button><button data-correct="false">Porque una correa recta siempre duplica la velocidad.</button></div>
+<p id="quizFeedback" role="status"></p><a id="nextChallenge" class="next-challenge" hidden></a></div>
+</section>
+</div>
+<nav aria-label="Niveles"><button id="levels" aria-current="true">Aprendiz de mecánica<small id="levelStatus">50 % · 0 de 3 completados</small></button><button id="technician" disabled>Técnico de taller<small id="technicianStatus">30 % · Bloqueado</small></button><button disabled>Maestro de mecanismos<small>20 % · Bloqueado</small></button></nav>
+</main>
+<dialog id="confirm"><h2>¿Entregar este montaje?</h2><p id="confirmationText"></p><form method="dialog" class="actions"><button value="cancel" autofocus>Seguir probando</button><button class="primary" value="submit">Sí, entregar</button></form></dialog>
+<dialog id="levelDialog"><h2>Aprendiz de mecánica</h2><p id="levelDetails"></p><form method="dialog"><button>Cerrar</button></form></dialog>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const TAU = 2 * Math.PI;
+const canvas = $('scene');
+const gl = canvas.getContext('webgl', {antialias:true, alpha:true});
+const challengeNames = ['Polea y correa','Ruedas de fricción','Engranajes','Torno','Piñón y cremallera','Tornillo y tuerca'];
+const keyFor = id => 'poleas-menesianas.reto' + id + '.v1';
+const scoreFor = attempts => Math.max(1, 11 - attempts);
+function savedResult(id) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(keyFor(id)));
+    return saved && Number.isSafeInteger(saved.attempts) && saved.attempts >= 0 ? saved : null;
+  } catch { return null; }
+}
+const hasGrade = saved => saved && saved.attempts > 0 && saved.grade === scoreFor(saved.attempts);
+const hasPassed = saved => hasGrade(saved) && saved.understood === true;
+function unlockedThrough() {
+  let index = 1;
+  while (index < challengeNames.length && hasPassed(savedResult(index))) index++;
+  return index;
+}
+const requested = Number(new URLSearchParams(location.search).get('reto')) || 1;
+const challenge = (Number.isInteger(requested) && requested >= 1 && requested <= challengeNames.length) ? Math.min(requested,unlockedThrough()) : 1;
+if (challenge !== requested) history.replaceState(null,'','?reto=' + challenge);
+window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
+const friction = challenge === 2;
+const gears = challenge === 3;
+const winch = challenge === 4;
+const rack = challenge === 5;
+const screw = challenge === 6;
+const linear = winch || rack || screw;
+const directDrive = friction || gears || linear;
+const pinionTeeth = [8,12,16,24];
+const rackPitches = [.5,.75,1,1.5];
+const rackScale = .6;
+const screwScale = .61;
+const screwLength = 36;
+const screwCrankDepth = 19;
+const storageKey = keyFor(challenge);
+const driverTeeth = [12,16,20,24];
+const drivenTeeth = [24,36,48,60];
+const idlerTeeth = 16;
+if (friction) {
+  $('link1').removeAttribute('aria-current');
+  $('link2').setAttribute('aria-current','page');
+  $('challengeRank').textContent = 'Aprendiz de mecánica · Reto 2 de 3';
+  $('challengeTitle').textContent = 'Ruedas de fricción';
+  $('challengeGoal').innerHTML = 'Con una rueda motriz de <strong>10 cm</strong>, haz que la conducida gire <strong>a la mitad de velocidad</strong> y <strong>en sentido contrario</strong>.';
+  canvas.setAttribute('aria-label','Banco de ruedas de fricción en 3D. Arrastra la manivela o usa las flechas del teclado para girarla. Arrastra el fondo para mover la cámara.');
+  $('d1').replaceChildren(new Option('10 cm (fija)','10'));
+  $('d1').disabled = true;
+  $('d2').add(new Option('20 cm','20'));
+  $('beltControl').hidden = true;
+  for (const id of ['gapControl','tractionControl','contactStatus']) $(id).hidden = false;
+  $('hints').innerHTML = '<p>La motriz empuja a la conducida por el borde. Si las separas, la segunda se queda parada. Cuando se tocan, giran en sentidos opuestos.</p><p><strong>Sin deslizamiento: velocidad de salida = velocidad de entrada × diámetro motriz ÷ diámetro conducido.</strong></p><p>En el modo con deslizamiento, la conducida pierde un 30 % de la velocidad teórica. Es una simplificación para observar el efecto del rozamiento.</p>';
+  $('quizQuestion').textContent = '¿Por qué las dos ruedas giran en sentidos opuestos cuando se tocan?';
+  const choices = [
+    'Porque la rueda conducida tiene más diámetro.',
+    'Porque, en el punto de contacto, sus bordes se mueven en la misma dirección aunque sus ejes giren en sentidos opuestos.',
+    'Porque la manivela cambia el sentido de giro de su propia rueda.'
+  ];
+  Array.from($('quizChoices').children).forEach((button,index) => { button.textContent = choices[index]; });
+}
+const number = id => Number($(id).value);
+if (gears) {
+  $('challengeRank').textContent = 'Aprendiz de mecánica · Reto 3 de 3';
+  $('challengeTitle').textContent = 'Engranajes';
+  $('challengeGoal').innerHTML = 'Consigue que el engranaje de salida gire <strong>a un tercio de la velocidad de entrada</strong>. El sentido de giro puede ser cualquiera.';
+  canvas.setAttribute('aria-label','Banco de engranajes en 3D. Arrastra la manivela o usa las flechas del teclado para girarla. Arrastra el fondo para mover la cámara.');
+  $('driverLabel').textContent = 'Dientes de entrada';
+  $('drivenLabel').textContent = 'Dientes de salida';
+  $('d1').replaceChildren(...driverTeeth.map(teeth=>new Option(teeth + ' dientes',teeth)));
+  $('d2').replaceChildren(...drivenTeeth.map(teeth=>new Option(teeth + ' dientes',teeth)));
+  $('beltControl').hidden = true;
+  $('idlerControl').hidden = false;
+  $('hints').innerHTML = '<p>En cada contacto, los dientes que salen de una rueda entran en la otra. Cuantos más dientes tiene una rueda, más tarda en completar una vuelta.</p><p><strong>Velocidad de salida = velocidad de entrada × dientes de entrada ÷ dientes de salida.</strong> Con una rueda intermedia de 16 dientes cambia el sentido de salida, pero se conserva la relación de velocidades.</p>';
+  $('quizQuestion').textContent = '¿Qué cambia al insertar una rueda intermedia entre la entrada y la salida?';
+  const choices = [
+    'La salida siempre pasa a girar más despacio.',
+    'Cambia el sentido de giro de la salida, pero la relación de velocidades se mantiene.',
+    'La salida pasa a tener siempre la misma velocidad que la entrada.'
+  ];
+  Array.from($('quizChoices').children).forEach((button,index)=>{button.textContent=choices[index];});
+}
+if (winch) {
+  $('challengeRank').textContent = 'Técnico de taller · Reto 1 de 4';
+  $('challengeTitle').textContent = 'Torno';
+  $('challengeGoal').innerHTML = 'Eleva la carga <strong>20 cm</strong> con <strong>dos vueltas de manivela</strong>. Elige el tambor y el sentido de giro.';
+  canvas.setAttribute('aria-label','Torno en 3D con tambor, cuerda y carga. Arrastra la manivela o usa las flechas del teclado para girarla.');
+  for (const id of ['driverControl','drivenControl','beltControl']) $(id).hidden = true;
+  for (const id of ['drumControl','windingControl']) $(id).hidden = false;
+  $('leftTag').textContent = 'Tambor';
+  $('rightTag').textContent = 'Carga';
+  $('inputMetric').textContent = 'Manivela';
+  $('outputMetric').textContent = 'Desplazamiento';
+  $('measure').setAttribute('aria-label','Medición de dos vueltas completas');
+  $('hints').innerHTML = '<p>En una vuelta, el tambor recoge o suelta tanta cuerda como mide su perímetro. Para que la carga suba, el tambor debe recoger cuerda.</p><p><strong>Desplazamiento = perímetro del tambor × número de vueltas.</strong> Cambiar el lado por el que sale la cuerda invierte el giro que la recoge.</p><p>El banco se detiene al llegar a dos vueltas netas desde el punto de partida. Si inviertes el giro, deshaces el desplazamiento anterior.</p>';
+  $('quizQuestion').textContent = 'Si duplicas el perímetro del tambor y das las mismas vueltas, ¿qué sucede con el desplazamiento de la carga?';
+  const choices = [
+    'Se reduce a la mitad.',
+    'Se duplica, porque cada vuelta recoge o suelta el doble de cuerda.',
+    'Se mantiene igual, porque el número de vueltas es el mismo.'
+  ];
+  Array.from($('quizChoices').children).forEach((button,index)=>{button.textContent=choices[index];});
+}
+if (rack) {
+  $('challengeRank').textContent = 'Técnico de taller · Reto 2 de 4';
+  $('challengeTitle').textContent = 'Piñón y cremallera';
+  $('challengeGoal').innerHTML = 'Desplaza la cremallera <strong>12 cm</strong> con <strong>una vuelta completa del piñón</strong>. Puedes moverla a la izquierda o a la derecha.';
+  canvas.setAttribute('aria-label','Piñón y cremallera en 3D con puerta corredera. Arrastra la manivela o usa las flechas del teclado para girarla.');
+  $('driverLabel').textContent = 'Dientes del piñón';
+  $('d1').replaceChildren(...pinionTeeth.map(teeth=>new Option(teeth + ' dientes',teeth)));
+  for (const id of ['drivenControl','beltControl']) $(id).hidden = true;
+  $('pitchControl').hidden = false;
+  $('leftTag').textContent = 'Piñón';
+  $('rightTag').textContent = 'Puerta corredera';
+  $('inputMetric').textContent = 'Piñón';
+  $('outputMetric').textContent = 'Desplazamiento';
+  $('hints').innerHTML = '<p>La cremallera es una barra dentada. Cuando el piñón gira, cada diente que pasa por el punto de contacto hace avanzar la barra un paso.</p><p><strong>Desplazamiento por vuelta = número de dientes × paso entre dientes.</strong> El paso es la distancia entre dos dientes consecutivos. Al invertir el giro, la puerta cambia de dirección.</p>';
+  $('quizQuestion').textContent = 'Si mantienes el mismo número de dientes y duplicas el paso, ¿qué ocurre con el desplazamiento por vuelta?';
+  const choices = [
+    'Se mantiene igual porque el piñón da una vuelta.',
+    'Se duplica porque cada diente hace avanzar el doble a la cremallera.',
+    'Se reduce a la mitad porque pasan menos dientes.'
+  ];
+  Array.from($('quizChoices').children).forEach((button,index)=>{button.textContent=choices[index];});
+}
+if (screw) {
+  $('challengeRank').textContent = 'Técnico de taller · Reto 3 de 4';
+  $('challengeTitle').textContent = 'Tornillo y tuerca';
+  $('challengeGoal').innerHTML = 'Desplaza la tuerca <strong>6 mm</strong> dando <strong>tres vueltas al tornillo</strong>. Puedes moverla hacia cualquiera de los extremos.';
+  canvas.setAttribute('aria-label','Tornillo de banco en 3D. El tornillo gira y la tuerca avanza por una guía. Arrastra la manivela o usa las flechas del teclado.');
+  for (const id of ['driverControl','drivenControl','beltControl']) $(id).hidden = true;
+  for (const id of ['threadPitchControl','threadStartsControl']) $(id).hidden = false;
+  $('leftTag').textContent = 'Tornillo';
+  $('rightTag').textContent = 'Tuerca móvil';
+  $('inputMetric').textContent = 'Tornillo';
+  $('outputMetric').textContent = 'Desplazamiento';
+  $('measure').setAttribute('aria-label','Medición de tres vueltas completas');
+  $('hints').innerHTML = '<p>La guía impide que la tuerca gire. Cuando giras el tornillo, la rosca obliga a la tuerca a desplazarse.</p><p><strong>Avance por vuelta = paso de rosca × número de entradas.</strong> El paso mide la separación entre dos crestas vecinas. Cada entrada inicia una hélice distinta.</p><p>El banco se detiene a las tres vueltas netas. Si inviertes el giro, la tuerca retrocede.</p>';
+  $('quizQuestion').textContent = 'Si el paso se mantiene y pasas de una entrada a dos, ¿cómo cambia el avance por vuelta?';
+  const choices = [
+    'Se mantiene igual porque el paso es el mismo.',
+    'Se duplica porque el avance por vuelta es el paso multiplicado por el número de entradas.',
+    'Se reduce a la mitad porque la tuerca reparte el movimiento entre dos entradas.'
+  ];
+  Array.from($('quizChoices').children).forEach((button,index)=>{button.textContent=choices[index];});
+}
+const screwTravel = (angle,pitch,entries) => -angle / TAU * pitch * entries;
+const screwCorrect = (angle,pitch,entries) =>
+  Math.abs(Math.abs(angle) - 3*TAU) < 1e-8 && Math.abs(Math.abs(screwTravel(angle,pitch,entries)) - 6) < 1e-8;
+const currentScrewTravel = () => screwTravel(inputAngle,number('threadPitch'),number('threadStarts'));
+const rackTravel = (angle,teeth,pitch) => angle / TAU * teeth * pitch;
+const rackCorrect = (angle,teeth,pitch) =>
+  Math.abs(Math.abs(angle) - TAU) < 1e-8 && Math.abs(Math.abs(rackTravel(angle,teeth,pitch)) - 12) < 1e-8;
+const currentTravel = () => rackTravel(inputAngle,number('d1'),number('rackPitch'));
+const turnsRequired = screw ? 3 : winch ? 2 : 1;
+const requiredAngle = TAU * turnsRequired;
+const winchLift = (angle,perimeter,winding) => angle / TAU * perimeter * winding;
+const winchCorrect = (angle,perimeter,winding) =>
+  Math.abs(Math.abs(angle) - 2*TAU) < 1e-8 && Math.abs(winchLift(angle,perimeter,winding) - 20) < 1e-8;
+const currentLift = () => winchLift(inputAngle,number('drum'),number('winding'));
+const transmission = (driver, driven, belt) => belt * driver / driven;
+const isCorrect = (driver, driven, belt) => belt === 1 && driver === 2 * driven;
+const frictionRatio = (driver, driven, gap, traction) => gap === 0 ? -driver / driven * traction : 0;
+const frictionCorrect = (driver, driven, gap, traction) =>
+  Math.abs(frictionRatio(driver,driven,gap,traction) + .5) < 1e-8;
+const gearRatio = (driver,driven,idler) => (idler ? 1 : -1) * driver / driven;
+const gearCorrect = (driver,driven) => driven === 3 * driver;
+const currentRatio = () => linear ? 0 : gears ? gearRatio(number('d1'),number('d2'),number('idler')) : friction ?
+  frictionRatio(number('d1'),number('d2'),number('gap'),number('traction')) :
+  transmission(number('d1'),number('d2'),belt);
+const finalGrade = (basic, intermediate, advanced) => .5 * basic + .3 * intermediate + .2 * advanced;
+let attempts = 0, grade = null, understood = false, started = Date.now(), finishedAt = 0;
+let inputAngle = 0, outputAngle = 0;
+const saved = savedResult(challenge);
+if (saved) {
+  attempts = saved.attempts;
+  const validGearSetup = !gears || (driverTeeth.includes(saved.driver) && drivenTeeth.includes(saved.driven) &&
+    gearCorrect(saved.driver,saved.driven) && [0,1].includes(saved.idler));
+  const validWinchSetup = !winch || ([1,-1].includes(saved.winding) &&
+    winchCorrect(saved.inputAngle,saved.drum,saved.winding));
+  const validRackSetup = !rack || (pinionTeeth.includes(saved.driver) && rackPitches.includes(saved.rackPitch) &&
+    rackCorrect(saved.inputAngle,saved.driver,saved.rackPitch));
+  const validScrewSetup = !screw || ([.5,1,1.5,2].includes(saved.threadPitch) && [1,2,3,4].includes(saved.threadStarts) &&
+    screwCorrect(saved.inputAngle,saved.threadPitch,saved.threadStarts));
+  if (hasGrade(saved) && validGearSetup && validWinchSetup && validRackSetup && validScrewSetup) {
+    grade = saved.grade;
+    understood = hasPassed(saved);
+    finishedAt = started + (Number.isFinite(saved.elapsed) ? saved.elapsed : 0);
+    $('d2').value = friction ? '20' : '5';
+    if (friction) $('gap').value = '0';
+    if (winch) {
+      $('drum').value = String(saved.drum);
+      $('winding').value = String(saved.winding);
+      $('direction').value = saved.inputAngle < 0 ? '1' : '-1';
+    }
+    if (screw) {
+      $('threadPitch').value = String(saved.threadPitch);
+      $('threadStarts').value = String(saved.threadStarts);
+      $('direction').value = saved.inputAngle < 0 ? '1' : '-1';
+    }
+    if (rack) {
+      $('d1').value = String(saved.driver);
+      $('rackPitch').value = String(saved.rackPitch);
+      $('direction').value = saved.inputAngle < 0 ? '1' : '-1';
+    }
+    if (gears) {
+      $('d1').value = String(saved.driver);
+      $('d2').value = String(saved.driven);
+      $('idler').value = String(saved.idler);
+    }
+    inputAngle = Number.isFinite(saved.inputAngle) ? saved.inputAngle : 0;
+    outputAngle = inputAngle * (linear ? 0 : gears ? gearRatio(saved.driver,saved.driven,saved.idler) : friction ? -.5 : 2);
+  }
+}
+function save() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify({attempts, grade, understood, elapsed:finishedAt - started, inputAngle,
+      ...(screw ? {threadPitch:number('threadPitch'),threadStarts:number('threadStarts')} : {}),
+      ...(rack ? {driver:number('d1'),rackPitch:number('rackPitch')} : {}),
+      ...(winch ? {drum:number('drum'),winding:number('winding')} : {}),
+      ...(gears ? {driver:number('d1'),driven:number('d2'),idler:number('idler')} : {})}));
+  } catch {}
+}
+
+let playing = false, tested = grade !== null;
+let instantRPM = 0, lastManual = -Infinity, lastFrame = 0, drag = null;
+let driverRadius, drivenRadius, belt, spans, beltLength;
+const AXLE = 8.5;
+let leftX = -AXLE, rightX = AXLE;
+let idlerX = 0;
+const gearPitchRadius = .15;
+const stageY = directDrive ? 4.8 : 3.8;
+const initialYaw = screw ? .76 : -.25;
+const minYaw = screw ? .37 : -1.15;
+const maxYaw = screw ? 1.42 : 1.15;
+let yaw = initialYaw, pitch = .29, zoom = 1;
+let muted = true, audioContext;
+
+function tone(ok) {
+  if (muted || !audioContext) return;
+  const oscillator = audioContext.createOscillator(), gain = audioContext.createGain();
+  const time = audioContext.currentTime;
+  oscillator.frequency.setValueAtTime(ok ? 520 : 205, time);
+  oscillator.frequency.exponentialRampToValueAtTime(ok ? 780 : 135, time + .18);
+  gain.gain.setValueAtTime(.08, time);
+  gain.gain.exponentialRampToValueAtTime(.001, time + .23);
+  oscillator.connect(gain).connect(audioContext.destination);
+  oscillator.start(time);
+  oscillator.stop(time + .25);
+}
+$('sound').onclick = () => {
+  muted = !muted;
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (!muted && Audio) {
+    audioContext ??= new Audio();
+    audioContext.resume().catch(() => {});
+  }
+  $('sound').textContent = muted ? 'Sonido apagado' : 'Sonido activado';
+  $('sound').setAttribute('aria-pressed', String(!muted));
+};
+
+function message(text, style = '') {
+  $('feedback').textContent = text;
+  $('feedback').className = 'feedback ' + style;
+}
+function stop() {
+  playing = false;
+  instantRPM = 0;
+  $('play').textContent = '▶ Arrancar';
+}
+function rotate(delta) {
+  if (linear) {
+    inputAngle = clamp(inputAngle + delta,-requiredAngle,requiredAngle);
+    const completed = Math.abs(inputAngle) >= requiredAngle - 1e-8;
+    if (completed) {
+      inputAngle = Math.sign(inputAngle) * requiredAngle;
+      stop();
+      if (!tested) message(screw ? 'Tres vueltas medidas. Comprueba el desplazamiento de la tuerca antes de entregar.' : winch ? 'Dos vueltas medidas. Comprueba el desplazamiento y el sentido antes de entregar.' :
+        'Una vuelta medida. Comprueba cuánto se ha desplazado la cremallera antes de entregar.');
+    } else if (tested) {
+      message(screw ? 'Has invertido el giro. Completa tres vueltas desde el punto de partida.' : winch ? 'Has invertido el giro. Completa dos vueltas desde el punto de partida.' :
+        'Has invertido el giro. Completa una vuelta desde el punto de partida.');
+    }
+    tested = completed;
+    return;
+  }
+  inputAngle += delta;
+  outputAngle += delta * currentRatio();
+  if (Math.abs(inputAngle) >= requiredAngle - 1e-8 && !tested) {
+    tested = true;
+    message('Medición lista. Compara las vueltas y el sentido de giro antes de entregar.');
+  }
+}
+function resetMontage() {
+  stop();
+  tested = false;
+  inputAngle = outputAngle = 0;
+  rebuildBelt();
+  if (friction) {
+    $('gapLabel').textContent = number('gap') + ' cm';
+    $('contactStatus').textContent = number('gap') ? 'Ruedas separadas · sin transmisión' :
+      number('traction') < 1 ? 'En contacto · con deslizamiento' : 'En contacto · sin deslizamiento';
+  }
+  message(screw ? 'Completa tres vueltas del tornillo para medir el desplazamiento.' : rack ? 'Completa una vuelta del piñón para medir el desplazamiento.' : winch ? 'Completa dos vueltas de manivela para medir el desplazamiento.' : 'Completa una vuelta de la motriz para medir el montaje.');
+  updateDisplay();
+}
+for (const id of ['d1','d2','belt','direction','traction','idler','drum','winding','rackPitch','threadPitch','threadStarts']) $(id).onchange = resetMontage;
+if (friction) $('gap').oninput = resetMontage;
+$('reset').onclick = () => {
+  $('d1').value = rack ? '8' : gears ? '12' : '10';
+  $('d2').value = gears ? '24' : '10';
+  $('idler').value = '0';
+  $('drum').value = '8';
+  $('rackPitch').value = '1';
+  $('threadPitch').value = '1';
+  $('threadStarts').value = '1';
+  $('winding').value = '-1';
+  $('belt').value = $('direction').value = '1';
+  $('gap').value = '2';
+  $('traction').value = '1';
+  $('speed').value = '30';
+  $('speed').oninput();
+  resetMontage();
+};
+$('speed').oninput = () => { $('speedLabel').textContent = number('speed') + ' rpm'; };
+$('play').onclick = () => {
+  if (playing) stop();
+  else {
+    if (linear && tested) {
+      resetMontage();
+    }
+    playing = true;
+    $('play').textContent = '■ Parar';
+  }
+};
+$('step').onclick = () => {
+  stop();
+  rotate(-number('direction') * TAU / 4);
+  updateDisplay();
+};
+$('submit').onclick = () => {
+  if (!tested || grade !== null) return;
+  stop();
+  const names = {'1':'recta','-1':'cruzada','0':'retirada'};
+  const connection = friction ? 'separación de ' + number('gap') + ' cm' +
+    (number('traction') < 1 ? ' y deslizamiento activado' : '') : 'correa ' + names[belt];
+  $('confirmationText').textContent = screw ?
+    'Paso de ' + formatTurns.format(number('threadPitch')) + ' mm y ' +
+    (number('threadStarts') === 1 ? 'una entrada' : number('threadStarts') + ' entradas') +
+    '. La tuerca se desplaza ' + formatTurns.format(Math.abs(currentScrewTravel())) +
+    ' mm en tres vueltas. Esta entrega cuenta como intento oficial.' : rack ?
+    'Piñón de ' + number('d1') + ' dientes y paso de ' + formatTurns.format(number('rackPitch')) +
+      ' cm. La cremallera se desplaza ' + formatTurns.format(Math.abs(currentTravel())) +
+      ' cm en una vuelta. Esta entrega cuenta como intento oficial.' : winch ?
+    'Tambor de ' + number('drum') + ' cm de perímetro. La carga ' +
+      (currentLift() > 0 ? 'sube ' : 'baja ') + formatTurns.format(Math.abs(currentLift())) +
+      ' cm en dos vueltas. Esta entrega cuenta como intento oficial.' : gears ?
+    'Entrada de ' + number('d1') + ' dientes y salida de ' + number('d2') + ' dientes, ' +
+      (number('idler') ? 'con rueda intermedia.' : 'con dos engranajes.') +
+      ' Esta entrega cuenta como intento oficial.' : 'Motriz de ' + number('d1') + ' cm, conducida de ' +
+    number('d2') + ' cm y ' + connection + '. Esta entrega cuenta como intento oficial.';
+  $('confirm').returnValue = 'cancel';
+  $('confirm').showModal();
+};
+$('confirm').onclose = () => {
+  if ($('confirm').returnValue !== 'submit' || !tested || grade !== null) return;
+  attempts++;
+  const correct = screw ? screwCorrect(inputAngle,number('threadPitch'),number('threadStarts')) : rack ? rackCorrect(inputAngle,number('d1'),number('rackPitch')) : winch ? winchCorrect(inputAngle,number('drum'),number('winding')) : gears ? gearCorrect(number('d1'),number('d2')) : friction ?
+    frictionCorrect(number('d1'),number('d2'),number('gap'),number('traction')) :
+    isCorrect(number('d1'),number('d2'),belt);
+  if (correct) {
+    grade = scoreFor(attempts);
+    finishedAt = Date.now();
+    showResult();
+  } else {
+    const frictionHint = number('gap') ? 'Acerca las ruedas hasta que se toquen.' :
+      number('traction') < 1 ? 'El deslizamiento reduce la velocidad de salida. Prueba con contacto firme.' :
+      'Compara el diámetro de las dos ruedas con sus velocidades.';
+    const hint = screw ? 'Multiplica el paso por el número de entradas para calcular el avance en una vuelta. Luego compara tres vueltas con los 6 mm.' : rack ? 'Multiplica el número de dientes del piñón por el paso entre dientes y compara el resultado con los 12 cm.' : winch ? (currentLift() < 0 ?
+      'La carga ha bajado. Invierte el giro o cambia el lado por el que sale la cuerda.' :
+      'Compara el perímetro del tambor con el desplazamiento de la carga en dos vueltas.') : gears ? 'Compara el número de dientes de salida con el de entrada.' : friction ? frictionHint : belt === 0 ? 'Conecta las dos poleas con la correa.' :
+      belt === -1 ? 'Observa el sentido de giro de las dos poleas.' :
+      'Compara cuántas vueltas da cada polea.';
+    message('Montaje incorrecto. ' + hint, 'bad');
+  }
+  tone(correct);
+  save();
+  updateDisplay();
+};
+function showResult() {
+  stop();
+  $('setup').disabled = $('reset').disabled = true;
+  $('quiz').hidden = false;
+  message(screw ? '¡Montaje correcto! La tuerca se ha desplazado 6 mm en tres vueltas.' : rack ? '¡Montaje correcto! La cremallera se ha desplazado 12 cm en una vuelta.' : winch ? '¡Montaje correcto! La carga ha subido 20 cm en dos vueltas.' : gears ? '¡Montaje correcto! La salida gira a un tercio de la velocidad de entrada.' : friction ? '¡Montaje correcto! La conducida gira a la mitad de velocidad y en sentido contrario.' :
+    '¡Montaje correcto! La conducida gira al doble de velocidad y en el mismo sentido.', 'good');
+  if (understood) {
+    $('quizChoices').hidden = true;
+    $('quizFeedback').textContent = screw ? 'Reto completado. Si duplicas el número de entradas y mantienes el paso, también se duplica el avance por vuelta.' : rack ? 'Reto completado. Al duplicar el paso, cada diente hace avanzar el doble a la cremallera.' : winch ? 'Reto completado. Cada vuelta recoge o suelta una longitud de cuerda igual al perímetro del tambor.' : gears ? 'Reto completado. Una rueda intermedia invierte el sentido de salida sin alterar la relación de velocidades.' : friction ?
+      'Reto completado. Los bordes se empujan en el contacto y los giros son opuestos.' :
+      'Reto completado. Una vuelta de la polea pequeña necesita menos correa.';
+    $('quizFeedback').className = 'good';
+    if (challenge < challengeNames.length) {
+      $('nextChallenge').href = '?reto=' + (challenge + 1);
+      $('nextChallenge').textContent = 'Siguiente reto: ' + challengeNames[challenge];
+      $('nextChallenge').hidden = false;
+    }
+  }
+}
+$('quizChoices').onclick = event => {
+  const answer = event.target.closest('button');
+  if (!answer || understood) return;
+  understood = answer.dataset.correct === 'true';
+  if (understood) {
+    showResult();
+    save();
+    updateLevelProgress();
+  } else {
+    $('quizFeedback').textContent = screw ? 'Fíjate en el avance por vuelta. Multiplica el mismo paso primero por una entrada y luego por dos.' : rack ? 'El mismo número de dientes pasa por el punto de contacto. ¿Qué distancia recorre ahora la barra con cada uno?' : winch ? 'Compara la longitud de cuerda que se recoge en una vuelta con cada tambor.' : gears ? 'Sigue el giro de cada engranaje. Cada contacto invierte el sentido.' : friction ?
+      'Vuelve a intentarlo. Fíjate en cómo se mueve cada borde justo donde se tocan.' :
+      'Vuelve a intentarlo. Imagina una vuelta completa y compara el perímetro de cada polea.';
+    $('quizFeedback').className = 'bad';
+  }
+  tone(understood);
+};
+$('levels').onclick = () => $('levelDialog').showModal();
+$('technician').onclick = () => { if (unlockedThrough() >= 4) location.href = '?reto=4'; };
+
+const formatTurns = new Intl.NumberFormat('es-ES', {minimumFractionDigits:2,maximumFractionDigits:2});
+const arrow = angle => angle < -1e-8 ? ' ↻' : angle > 1e-8 ? ' ↺' : '';
+function setText(id, value) {
+  if ($(id).textContent !== value) $(id).textContent = value;
+}
+function updateDisplay() {
+  const net = currentRatio();
+  const rpm = playing ? number('speed') : instantRPM;
+  setText('rpm1', Math.round(rpm) + ' rpm');
+  const travel = screw ? currentScrewTravel() : rack ? currentTravel() : winch ? currentLift() : 0;
+  setText('rpm2', linear ? (travel > 0 ? '+' : '') + formatTurns.format(travel || 0) + (screw ? ' mm' : ' cm') :
+    Math.round(rpm * Math.abs(net)) + ' rpm');
+  setText('turns1', formatTurns.format(Math.abs(inputAngle) / TAU) + ' vueltas' + arrow(inputAngle));
+  setText('turns2', screw ? (travel > 1e-8 ? 'Hacia la manivela' : travel < -1e-8 ? 'Hacia el extremo fijo' : 'Posición inicial') :
+    rack ? (travel > 1e-8 ? 'Derecha →' : travel < -1e-8 ? 'Izquierda ←' : 'Posición inicial') :
+    winch ? (travel > 1e-8 ? 'Ha subido ↑' : travel < -1e-8 ? 'Ha bajado ↓' : 'Posición inicial') :
+    formatTurns.format(Math.abs(outputAngle) / TAU) + ' vueltas' + arrow(outputAngle));
+  setText('tries', String(attempts));
+  setText('runState', rpm ? 'En marcha' : 'En reposo');
+  setText('grade', grade === null ? '—' : grade + ' / 10');
+  const seconds = Math.max(0, Math.floor(((finishedAt || Date.now()) - started) / 1000));
+  setText('time', [Math.floor(seconds / 60), seconds % 60].map(n => String(n).padStart(2,'0')).join(':'));
+  const progress = tested ? 100 : Math.min(100, Math.floor(Math.abs(inputAngle) / requiredAngle * 100));
+  if (Number($('measure').getAttribute('aria-valuenow')) !== progress) {
+    $('measure').setAttribute('aria-valuenow', progress);
+    $('measure').firstElementChild.style.width = progress + '%';
+  }
+  $('submit').disabled = !tested || grade !== null;
+}
+
+function rebuildBelt() {
+  if (linear) {
+    leftX = 0;
+    driverRadius = screw ? 1.28 : rack ? number('d1') * number('rackPitch') * rackScale / TAU : number('drum') / TAU * 1.65;
+    belt = 0;
+    spans = [];
+    beltLength = 0;
+    return;
+  }
+  if (gears) {
+    const extra = number('idler') ? 2 * idlerTeeth * gearPitchRadius : 0;
+    driverRadius = number('d1') * gearPitchRadius;
+    drivenRadius = number('d2') * gearPitchRadius;
+    const distance = driverRadius + drivenRadius + extra;
+    leftX = -(distance + drivenRadius - driverRadius) / 2;
+    rightX = leftX + distance;
+    idlerX = leftX + driverRadius + idlerTeeth * gearPitchRadius;
+    belt = 0;
+    spans = [];
+    beltLength = 0;
+    return;
+  }
+  driverRadius = number('d1') / 2;
+  drivenRadius = number('d2') / 2;
+  // One model unit is one centimetre. The centre distance is 17 cm.
+  belt = friction ? 0 : number('belt');
+  if (friction) {
+    const distance = driverRadius + drivenRadius + number('gap');
+    leftX = -(distance + drivenRadius - driverRadius) / 2;
+    rightX = leftX + distance;
+  }
+  spans = [];
+  beltLength = 0;
+  if (!belt) return;
+  const u = (driverRadius - belt * drivenRadius) / (rightX - leftX);
+  const upper = Math.acos(u);
+  const circle = (x,r,a) => [x + r * Math.cos(a), stageY + r * Math.sin(a)];
+  const end = upper + (belt === 1 ? 0 : Math.PI);
+  const wrapRight = belt === 1 ? -2 * upper : TAU - 2 * upper;
+  const wrapLeft = -TAU + 2 * upper;
+  const a = circle(leftX,driverRadius,upper), b = circle(rightX,drivenRadius,end);
+  const c = circle(rightX,drivenRadius,end + wrapRight), d = circle(leftX,driverRadius,-upper);
+  const line = (p,q,lift) => {
+    const length = Math.hypot(q[0]-p[0],q[1]-p[1]);
+    return {length, point:t => [
+      p[0] + (q[0] - p[0]) * t,
+      p[1] + (q[1] - p[1]) * t,
+      lift * Math.sin(Math.PI * t) ** 2
+    ]};
+  };
+  const arc = (x,r,angle,wrap) => ({
+    length:r * Math.abs(wrap), point:t => [...circle(x,r,angle + wrap*t),0]
+  });
+  // Lift each crossed strand slightly near the intersection so the meshes do not intersect.
+  const clearance = belt === -1 ? .75 : 0;
+  spans = [line(a,b,clearance), arc(rightX,drivenRadius,end,wrapRight),
+    line(c,d,-clearance), arc(leftX,driverRadius,-upper,wrapLeft)];
+  beltLength = spans.reduce((total, span) => total + span.length, 0);
+}
+const palette = {
+  gold:[.99,.64,.20], goldLight:[1,.8,.39], green:[.21,.82,.69], greenLight:[.52,1,.85],
+  steel:[.56,.64,.78], dark:[.15,.18,.28], rubber:[.32,.22,.46], bench:[.24,.27,.39],
+  edge:[.35,.41,.58], marker:[.93,.63,1]
+};
+let mesh = [];
+function project([x,y,z]) {
+  if (screw) [x,z] = [z,-x];
+  if (directDrive) y -= rack || screw ? 1.6 : 3.5;
+  const horizontal = x*Math.cos(yaw) - z*Math.sin(yaw);
+  const depth = x*Math.sin(yaw) + z*Math.cos(yaw);
+  return [
+    horizontal,
+    y*Math.cos(pitch) - depth*Math.sin(pitch),
+    y*Math.sin(pitch) + depth*Math.cos(pitch)
+  ];
+}
+function scale() { return Math.min(canvas.clientWidth / (rack ? 58 : screw ? 49 : 39), canvas.clientHeight / (directDrive ? 25 : 19)) * zoom; }
+function screen(point) {
+  const [x,y] = project(point);
+  return [canvas.clientWidth/2+x*scale(), canvas.clientHeight/2-y*scale()];
+}
+function triangle(a,b,c,color) {
+  const ux=b[0]-a[0], uy=b[1]-a[1], uz=b[2]-a[2];
+  const vx=c[0]-a[0], vy=c[1]-a[1], vz=c[2]-a[2];
+  const nx=uy*vz-uz*vy, ny=uz*vx-ux*vz, nz=ux*vy-uy*vx;
+  const light = .63 + .37 * Math.abs((nx * -.34 + ny * .59 + nz * .73) / (Math.hypot(nx,ny,nz) || 1));
+  for (const point of [a,b,c]) mesh.push(...project(point), ...color.map(v => v*light));
+}
+function quad(a,b,c,d,color) { triangle(a,b,c,color); triangle(a,c,d,color); }
+function box(x,y,z,w,h,d,color,angle=0) {
+  const point = (px,py,pz) => [x + px*w*Math.cos(angle) - py*h*Math.sin(angle),
+    y + px*w*Math.sin(angle) + py*h*Math.cos(angle),z + pz*d];
+  const points = [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]].map(p=>point(...p));
+  for (const [a,b,c,d] of [[0,1,2,3],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]]) {
+    quad(points[a],points[b],points[c],points[d],color);
+  }
+}
+function disk(x,y,r,z1,z2,color,segments=40) {
+  const ring = (a,z) => [x+r*Math.cos(a),y+r*Math.sin(a),z];
+  for (let i=0;i<segments;i++) {
+    const a=TAU*i/segments,b=TAU*(i+1)/segments;
+    const p=ring(a,z1),q=ring(b,z1),r=ring(b,z2),s=ring(a,z2);
+    quad(p,q,r,s,color);
+    triangle([x,y,z1],p,q,color);
+    triangle([x,y,z2],s,r,color);
+  }
+}
+const crankFront = screw ? screwCrankDepth + 2.7 : 2.7;
+function handlePosition() {
+  const arm = linear ? 3.5 : Math.min(3.0, driverRadius*.78);
+  return [leftX+Math.cos(inputAngle)*arm,stageY+Math.sin(inputAngle)*arm,crankFront];
+}
+function drawScrew() {
+  const pitch = number('threadPitch') * screwScale;
+  const entries = number('threadStarts');
+  const lead = pitch * entries;
+  const root = driverRadius;
+  const ridge = .23;
+  const half = screwLength/2;
+  const nut = currentScrewTravel() * screwScale;
+  box(0,stageY-3.1,0,2.8,.24,19,palette.bench);
+  for (const end of [-half,half]) {
+    box(0,stageY-1.6,end,1.25,1.5,.36,palette.dark);
+    disk(0,stageY,1.58,end-.39,end+.39,palette.edge,20);
+  }
+  box(0,stageY-2.6,0,.8,.24,half,palette.edge);
+  disk(0,stageY,root,-half,half,palette.steel);
+  disk(0,stageY,.45,half-.1,screwCrankDepth+1.65,palette.steel,16);
+
+  const segments = Math.ceil(screwLength/lead * 12);
+  for (let entry=0;entry<entries;entry++) {
+    const phase = inputAngle + TAU*entry/entries;
+    const threadPoint = (z,r,side) => {
+      const angle = phase + TAU*z/lead;
+      return [r*Math.cos(angle),stageY+r*Math.sin(angle),z+side*pitch*.24];
+    };
+    for (let i=0;i<segments;i++) {
+      const a = -half + screwLength*i/segments;
+      const b = -half + screwLength*(i+1)/segments;
+      const peakA = threadPoint(a,root+ridge,0), peakB = threadPoint(b,root+ridge,0);
+      for (const side of [-1,1]) {
+        quad(threadPoint(a,root,side),threadPoint(b,root,side),peakB,peakA,palette.goldLight);
+      }
+    }
+  }
+
+  const inner = root + ridge + .02, outer = 2.11;
+  const ring = (a,r,z) => [r*Math.cos(a),stageY+r*Math.sin(a),z];
+  for (let i=0;i<6;i++) {
+    const a=TAU*i/6+Math.PI/6, b=a+TAU/6;
+    const front=nut+.7, back=nut-.7;
+    quad(ring(a,outer,back),ring(b,outer,back),ring(b,outer,front),ring(a,outer,front),palette.green);
+    for (const z of [back,front]) {
+      quad(ring(a,inner,z),ring(b,inner,z),ring(b,outer,z),ring(a,outer,z),palette.greenLight);
+    }
+  }
+  box(0,stageY-2.1,nut,1.08,.56,.78,palette.green);
+  drawCrank(0,inputAngle,screwCrankDepth);
+}
+function drawRack() {
+  const pitch = number('rackPitch') * rackScale;
+  const teeth = number('d1');
+  const radius = driverRadius;
+  const depth = pitch * .21;
+  const offset = currentTravel() * rackScale;
+  const rackY = stageY - radius;
+  const railY = rackY - 1.35;
+  box(0,railY-.45,-.4,26,.17,2.1,palette.edge);
+  for (let cm=-40;cm<=40;cm+=2) {
+    box(cm*rackScale,railY-.24,1.45,.025,.02,cm%10===0 ? .29 : .14,palette.steel);
+  }
+  box(offset,rackY-depth-.24,0,23,.24,.68,palette.green);
+  const profile = [[-.5,-depth],[-.29,-depth],[-.19,depth],[.19,depth],[.29,-depth],[.5,-depth]];
+  for (let i=-Math.floor(23/pitch)+1;i<Math.floor(23/pitch);i++) {
+    for (let j=1;j<profile.length;j++) {
+      const [a,yA] = profile[j-1], [b,yB] = profile[j];
+      const xA = offset + (i+a)*pitch, xB = offset + (i+b)*pitch;
+      quad([xA,rackY+yA,-.68],[xB,rackY+yB,-.68],[xB,rackY+yB,.68],[xA,rackY+yA,.68],palette.greenLight);
+      quad([xA,rackY-depth,.68],[xB,rackY-depth,.68],[xB,rackY+yB,.68],[xA,rackY+yA,.68],palette.green);
+    }
+  }
+  box(0,stageY-3,-2.4,.74,2.96,.5,palette.dark);
+  disk(0,stageY,.38,-2.7,1.2,palette.steel,16);
+  gearMesh(0,teeth,inputAngle-Math.PI/2+Math.PI/teeth,palette.gold,radius,depth,depth);
+  disk(0,stageY,radius*.61,.72,.83,palette.goldLight,24);
+  drawCrank(0,inputAngle);
+
+  const doorX = offset;
+  box(0,-7.2,-.55,25,.25,1.22,palette.bench);
+  box(0,-3.15,-1.7,25,.20,.45,palette.edge);
+  for (const x of [-5,5]) box(x,-5.17,-1.7,.16,2.16,.45,palette.edge);
+  box(doorX,-5.17,-1.26,4.76,1.81,.18,palette.green);
+  box(doorX,-5.17,-1.06,4.44,1.51,.045,palette.bench);
+  box(doorX+3.4,-5.16,-.95,.16,.43,.09,palette.goldLight);
+  const jointY = rackY - depth - .48;
+  box(doorX,(jointY-3.1)/2,-.63,.18,(jointY+3.1)/2,.18,palette.steel);
+}
+function drawWinch() {
+  const r = driverRadius;
+  box(0,-6.6,-.4,11,.62,5.1,palette.bench);
+  box(0,-.8,-3.15,.85,5.8,.5,palette.dark);
+  box(0,-5.85,-3.15,2.1,.19,1.26,palette.edge);
+  disk(0,stageY,r,-1.7,.75,palette.gold);
+  disk(0,stageY,r+.23,-1.85,-1.67,palette.goldLight);
+  disk(0,stageY,r+.23,.72,.92,palette.goldLight);
+  disk(0,stageY,.38,-3.4,1.2,palette.steel,16);
+  for (let i=0;i<5;i++) disk(0,stageY,r+.035,-1.45+i*.36,-1.38+i*.36,palette.marker);
+  const x = number('winding') * (r+.035);
+  const loadY = -.2 + currentLift() * .14;
+  box(x,(stageY+loadY+.8)/2,0,.062,(stageY-loadY-.8)/2,.062,palette.marker);
+  box(x,loadY,0,.8,.8,.68,palette.green);
+  box(x,loadY,0,.46,.24,.71,palette.greenLight);
+  drawCrank(0,inputAngle);
+}
+function pulley(x,r,angle,driver) {
+  const face = driver ? palette.gold : palette.green;
+  const light = driver ? palette.goldLight : palette.greenLight;
+  disk(x,stageY,.38,-3.4,1.9,palette.steel,16);
+  if (gears) {
+    gearMesh(x, driver ? number('d1') : number('d2'), angle, light);
+    disk(x,stageY,r*.83,.76,.82,face);
+  } else if (friction) {
+    disk(x,stageY,r,-.72,.76,palette.dark,96);
+    disk(x,stageY,r-.43,.76,.82,face);
+  } else {
+    disk(x,stageY,r-.07,-.54,.54,face);
+    disk(x,stageY,r+.15,-.76,-.55,light);
+    disk(x,stageY,r+.15,.55,.78,light);
+  }
+  disk(x,stageY,r*.83,.78,.85,face);
+  for (let i=0;i<6;i++) {
+    const a=angle+i*TAU/6;
+    box(x+Math.cos(a)*r*.55,stageY+Math.sin(a)*r*.55,.89,r*.23,r*.055,.045,
+      i===0 ? palette.dark : light,a);
+  }
+  disk(x,stageY,.53,.85,1.2,palette.steel,20);
+  if (driver) drawCrank(x,angle);
+}
+function drawCrank(x,angle,depth=0) {
+  const [hx,hy] = handlePosition();
+  box((x+hx)/2,(stageY+hy)/2,depth+1.52,Math.hypot(hx-x,hy-stageY)/2+.24,.25,.16,palette.dark,angle);
+  disk(hx,hy,.48,depth+1.45,depth+2.75,palette.steel,18);
+  disk(hx,hy,.67,depth+2.15,depth+2.7,palette.gold,22);
+}
+function gearMesh(x,teeth,angle,color,pitch=teeth*gearPitchRadius,dedendum=.26,addendum=.20) {
+  const inner = pitch - dedendum;
+  const outer = pitch + addendum;
+  const profile = [[-.5,inner],[-.29,inner],[-.19,outer],[.19,outer],[.29,inner],[.5,inner]];
+  const z = .72;
+  const point = (r,a,depth) => [x+r*Math.cos(a),stageY+r*Math.sin(a),depth];
+  for (let tooth=0;tooth<teeth;tooth++) {
+    for (let segment=1;segment<profile.length;segment++) {
+      const [fractionA,radiusA]=profile[segment-1], [fractionB,radiusB]=profile[segment];
+      const a=angle+(tooth+fractionA)*TAU/teeth, b=angle+(tooth+fractionB)*TAU/teeth;
+      const frontA=point(radiusA,a,z), frontB=point(radiusB,b,z);
+      const backA=point(radiusA,a,-z), backB=point(radiusB,b,-z);
+      quad(frontA,frontB,backB,backA,color);
+      triangle([x,stageY,z],frontA,frontB,color);
+      triangle([x,stageY,-z],backB,backA,color);
+    }
+  }
+}
+function ribbon(span,t1,t2,width,color) {
+  const a=span.point(t1),b=span.point(t2);
+  const length=Math.hypot(b[0]-a[0],b[1]-a[1]);
+  if (length<1e-8) return;
+  const nx=(a[1]-b[1])/length, ny=(b[0]-a[0])/length;
+  const thickness = color === palette.marker ? .105 : .075;
+  const edge=(p,side,z)=>[p[0]+nx*side*thickness,p[1]+ny*side*thickness,p[2]+z];
+  for (const side of [-1,1]) {
+    quad(edge(a,side,-width),edge(b,side,-width),edge(b,side,width),edge(a,side,width),color);
+  }
+  for (const z of [-width,width]) {
+    quad(edge(a,-1,z),edge(b,-1,z),edge(b,1,z),edge(a,1,z),color);
+  }
+}
+function drawBelt() {
+  for (const span of spans) {
+    const segments=Math.max(16,Math.ceil(span.length*4));
+    for (let i=0;i<segments;i++) ribbon(span,i/segments,(i+1)/segments,.43,palette.rubber);
+  }
+  const motion = -inputAngle*driverRadius;
+  for (let i=0;i<22;i++) {
+    let distance = ((beltLength*i/22 + motion) % beltLength + beltLength) % beltLength;
+    for (const span of spans) {
+      if (distance < span.length) {
+        const t=distance/span.length;
+        ribbon(span,t,Math.min(1,t+.23/span.length),.446,palette.marker);
+        break;
+      }
+      distance -= span.length;
+    }
+  }
+}
+
+function createRenderer() {
+  if (!gl) return null;
+  const shader=(type,source)=>{
+    const value=gl.createShader(type);
+    gl.shaderSource(value,source);
+    gl.compileShader(value);
+    if (!gl.getShaderParameter(value,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(value));
+    return value;
+  };
+  const program=gl.createProgram();
+  gl.attachShader(program,shader(gl.VERTEX_SHADER,
+    'attribute vec3 p;attribute vec3 color;uniform vec2 size;varying vec3 shade;void main(){gl_Position=vec4(p.xy*size,-p.z/48.0,1.0);shade=color;}'));
+  gl.attachShader(program,shader(gl.FRAGMENT_SHADER,
+    'precision mediump float;varying vec3 shade;void main(){gl_FragColor=vec4(shade,1.0);}'));
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
+  gl.useProgram(program);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+  for (const [name,offset] of [['p',0],['color',12]]) {
+    const location=gl.getAttribLocation(program,name);
+    gl.vertexAttribPointer(location,3,gl.FLOAT,false,24,offset);
+    gl.enableVertexAttribArray(location);
+  }
+  const size=gl.getUniformLocation(program,'size');
+  gl.enable(gl.DEPTH_TEST);
+  return () => {
+    const pixelRatio=Math.min(devicePixelRatio || 1,2);
+    const width=Math.round(canvas.clientWidth*pixelRatio),height=Math.round(canvas.clientHeight*pixelRatio);
+    if (!width || !height) return;
+    if (canvas.width!==width || canvas.height!==height) {
+      canvas.width=width;
+      canvas.height=height;
+    }
+    gl.viewport(0,0,width,height);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    mesh = [];
+    if (screw) {
+      drawScrew();
+    } else if (rack) {
+      drawRack();
+    } else if (winch) {
+      drawWinch();
+    } else drawTransmission();
+    const factor=scale();
+    gl.uniform2f(size,2*factor/canvas.clientWidth,2*factor/canvas.clientHeight);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(mesh),gl.DYNAMIC_DRAW);
+    gl.drawArrays(gl.TRIANGLES,0,mesh.length/6);
+  };
+}
+function drawTransmission() {
+    const platformY = directDrive ? -6.6 : -5;
+    const platformWidth = gears ? 20 : friction ? 18.7 : 17.4;
+    box(0,platformY,-.4,platformWidth,.62,5.1,palette.bench);
+    box(0,platformY-.37,4.73,platformWidth-.2,.09,.04,palette.edge);
+    const hasIdler = gears && number('idler');
+    for (const x of hasIdler ? [leftX,idlerX,rightX] : [leftX,rightX]) {
+      const foot = platformY+.73;
+      box(x,(stageY+foot)/2,-3.15,.83,(stageY-foot)/2,.46,palette.dark);
+      box(x,foot,-3.15,2.1,.19,1.26,palette.edge);
+    }
+    for (let x=-15;x<=15;x+=2) box(x,platformY+.66,4.15,.035,.01,.37,palette.edge);
+    pulley(leftX,driverRadius,inputAngle,true);
+    const drivenPhase = gears ? Math.PI + (hasIdler ? 0 : Math.PI / number('d2')) : 0;
+    pulley(rightX,drivenRadius,outputAngle+drivenPhase,false);
+    if (hasIdler) {
+      const phase = Math.PI + Math.PI / idlerTeeth - inputAngle * number('d1') / idlerTeeth;
+      gearMesh(idlerX,idlerTeeth,phase,palette.steel);
+      disk(idlerX,stageY,.38,-3.4,1.2,palette.steel,16);
+    }
+    drawBelt();
+}
+let render = null;
+try { render = createRenderer(); } catch {}
+$('graphicsError').hidden = Boolean(render);
+canvas.addEventListener('webglcontextlost', event => {
+  event.preventDefault();
+  render=null;
+  $('graphicsError').hidden=false;
+});
+canvas.addEventListener('webglcontextrestored', () => {
+  try { render=createRenderer(); } catch {}
+  frame.lastState = undefined;
+  $('graphicsError').hidden=Boolean(render);
+});
+const clamp=(value,min,max)=>Math.min(max,Math.max(min,value));
+$('zoomIn').onclick=()=>{ zoom=clamp(zoom+.15,.65,1.65); };
+$('zoomOut').onclick=()=>{ zoom=clamp(zoom-.15,.65,1.65); };
+$('viewLeft').onclick=()=>{ yaw=clamp(yaw-.18,minYaw,maxYaw); };
+$('viewRight').onclick=()=>{ yaw=clamp(yaw+.18,minYaw,maxYaw); };
+$('viewReset').onclick=()=>{ yaw=initialYaw;pitch=.29;zoom=1; };
+function position(event) {
+  const rect=canvas.getBoundingClientRect();
+  return [event.clientX-rect.left,event.clientY-rect.top];
+}
+function crankAngle([x,y]) {
+  const [cx,cy]=screen([leftX,stageY,crankFront]);
+  const [sx,sy]=screen([leftX+1,stageY,crankFront]);
+  const [tx,ty]=screen([leftX,stageY+1,crankFront]);
+  const a=sx-cx,b=tx-cx,c=sy-cy,d=ty-cy;
+  const determinant=a*d-b*c;
+  return Math.atan2((a*(y-cy)-c*(x-cx))/determinant,(d*(x-cx)-b*(y-cy))/determinant);
+}
+canvas.onpointerdown = event => {
+  if (drag || event.button!==0) return;
+  const point=position(event), handle=screen(handlePosition());
+  const crank=Boolean(render) && grade===null && !$('confirm').open &&
+    Math.hypot(point[0]-handle[0],point[1]-handle[1]) < Math.max(19,scale()*.86);
+  if (crank) stop();
+  drag={id:event.pointerId,point,crank,angle:crankAngle(point),time:performance.now()};
+  canvas.setPointerCapture(event.pointerId);
+};
+canvas.onpointermove = event => {
+  if (!drag || drag.id!==event.pointerId) return;
+  const point=position(event);
+  if (drag.crank && grade===null) {
+    const angle=crankAngle(point), now=performance.now();
+    const delta=Math.atan2(Math.sin(angle-drag.angle),Math.cos(angle-drag.angle));
+    rotate(delta);
+    instantRPM=60*Math.abs(delta)/TAU/Math.max(.016,(now-drag.time)/1000);
+    lastManual=drag.time=now;
+    drag.angle=angle;
+  } else {
+    yaw=clamp(yaw+(point[0]-drag.point[0])*.009,minYaw,maxYaw);
+    pitch=clamp(pitch+(point[1]-drag.point[1])*.007,-.57,.82);
+  }
+  drag.point=point;
+};
+function release(event) {
+  if (drag?.id!==event.pointerId) return;
+  drag=null;
+  instantRPM=0;
+}
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=release;
+canvas.onkeydown = event => {
+  if (grade!==null || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  stop();
+  rotate((event.key==='ArrowRight' ? -1 : 1)*TAU/24);
+  updateDisplay();
+};
+
+function frame(now) {
+  const delta=Math.min((now-(lastFrame || now))/1000,.065);
+  lastFrame=now;
+  if (playing) rotate(-number('direction')*number('speed')/60*TAU*delta);
+  else if (now-lastManual>170) instantRPM=0;
+  updateDisplay();
+  const view=[canvas.clientWidth,canvas.clientHeight,devicePixelRatio,yaw,pitch,zoom,inputAngle,outputAngle].join('|');
+  const currentGeometry = number('d1') + ',' + number('d2') + ',' + belt + ',' + number('gap') + ',' + number('idler') + ',' + number('drum') + ',' + number('winding') + ',' + number('rackPitch') + ',' + number('threadPitch') + ',' + number('threadStarts');
+  const state=view+'|'+currentGeometry;
+  if (render && state!==frame.lastState) {
+    render();
+    frame.lastState=state;
+  }
+  requestAnimationFrame(frame);
+}
+
+if ((friction || linear) && grade===null) resetMontage();
+else rebuildBelt();
+if (friction && grade!==null) {
+  $('gapLabel').textContent = '0 cm';
+  $('contactStatus').textContent = 'En contacto · sin deslizamiento';
+}
+function updateLevelProgress() {
+  const available = unlockedThrough();
+  let count = 0;
+  let technicianCount = 0;
+  const details = [];
+  challengeNames.forEach((name,index) => {
+    const id = index + 1;
+    const link = $('link'+id);
+    const open = id <= available;
+    if (open) link.href = '?reto=' + id;
+    else link.removeAttribute('href');
+    link.setAttribute('aria-disabled',String(!open));
+    if (id === challenge) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+    const complete = open && hasPassed(savedResult(id));
+    if (id <= 3 && complete) count++;
+    if (id >= 4 && complete) technicianCount++;
+    const status = complete ? 'superado' : open ? 'disponible' : 'bloqueado';
+    link.setAttribute('aria-label',name + ' · ' + status);
+    if (!open) link.title = 'Supera el reto ' + index + ' para desbloquearlo.';
+    else link.removeAttribute('title');
+    details.push(id + '. ' + name + ' · ' + status);
+  });
+  $('technician').disabled = available < 4;
+  $('technicianStatus').textContent = available < 4 ? '30 % · Bloqueado' :
+    '30 % · ' + technicianCount + ' de 4 ' + (technicianCount === 1 ? 'completado' : 'completados');
+  $('levelDetails').textContent = details.join(' • ');
+  $('levelStatus').textContent = '50 % · ' + count + ' de 3 ' + (count===1 ? 'completado' : 'completados');
+}
+updateLevelProgress();
+if (grade!==null) showResult();
+updateDisplay();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

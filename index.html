@@ -20,7 +20,7 @@ header .header-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:
 </style>
 </head>
 <body>
-<header><div><span aria-hidden="true">⚙</span> Poleas Menesianas</div><small>Taller de inventores</small><div class="header-actions"><button type="button" class="compact" id="guideOpen">Guía de retos</button><button type="button" class="compact" id="sound" aria-pressed="false">Sonido apagado</button></div></header>
+<header><div><span aria-hidden="true">⚙</span> Poleas Menesianas</div><small>Taller de inventores</small><div class="header-actions"><button type="button" class="compact" id="guideOpen">Guía de retos</button><button type="button" class="compact" id="resetProgress" title="Borrar el progreso del taller">Empezar de cero</button><button type="button" class="compact" id="sound" aria-pressed="false">Sonido apagado</button></div></header>
 <main>
 <div class="hero"><div class="eyebrow" id="challengeRank">Aprendiz de mecánica · Reto 1 de 3</div><h1 id="challengeTitle">Polea y correa</h1><p id="challengeGoal">Haz que la polea conducida gire <strong>el doble de rápido</strong> que la motriz y <strong>en el mismo sentido</strong>.</p></div>
 <div class="challenge-nav" role="navigation" aria-label="Retos del taller"><a id="link1" href="?reto=1" aria-current="page">1 · Polea y correa</a><a id="link2" aria-disabled="true">2 · Ruedas de fricción</a><a id="link3" aria-disabled="true">3 · Engranajes</a><a id="link4" aria-disabled="true">4 · Torno</a><a id="link5" aria-disabled="true">5 · Piñón y cremallera</a><a id="link6" aria-disabled="true">6 · Tornillo y tuerca</a></div>
@@ -93,6 +93,14 @@ header .header-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:
 </section>
 </div>
 </dialog>
+<dialog id="resetProgressDialog" aria-labelledby="resetProgressTitle">
+<h2 id="resetProgressTitle">¿Empezar de cero?</h2>
+<p>Se borrarán todos los logros, notas e intentos de Poleas Menesianas guardados en este navegador. Volverás al reto 1.</p>
+<form method="dialog" class="actions">
+<button value="cancel" autofocus>Cancelar</button>
+<button class="primary" value="reset">Borrar progreso</button>
+</form>
+</dialog>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
@@ -101,6 +109,32 @@ const canvas = $('scene');
 const gl = canvas.getContext('webgl', {antialias:true, alpha:true});
 const challengeNames = ['Polea y correa','Ruedas de fricción','Engranajes','Torno','Piñón y cremallera','Tornillo y tuerca'];
 const keyFor = id => 'poleas-menesianas.reto' + id + '.v1';
+const resetSignal = 'poleas-menesianas.reinicio';
+function returnToFirstChallenge() {
+  if (location.search === '?reto=1' && !location.hash) location.reload();
+  else location.replace('?reto=1');
+}
+$('resetProgress').onclick = () => {
+  $('resetProgressDialog').returnValue = 'cancel';
+  $('resetProgressDialog').showModal();
+};
+$('resetProgressDialog').addEventListener('close', () => {
+  if ($('resetProgressDialog').returnValue !== 'reset') return;
+  try {
+    for (let id=1; id<=10; id++) localStorage.removeItem(keyFor(id));
+  } catch {
+    message('No se pudo borrar el progreso. Comprueba los permisos de almacenamiento del navegador.', 'bad');
+    return;
+  }
+  try {
+    localStorage.setItem(resetSignal, String(Date.now()));
+  } catch {}
+  returnToFirstChallenge();
+});
+window.addEventListener('storage', event => {
+  if (event.key === resetSignal) returnToFirstChallenge();
+});
+
 const scoreFor = attempts => Math.max(1, 11 - attempts);
 function savedResult(id) {
   try {

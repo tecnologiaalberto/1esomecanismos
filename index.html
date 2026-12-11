@@ -16,10 +16,11 @@ fieldset{border:0;margin:0;padding:0;min-width:0}.settings{display:grid;grid-tem
 nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:13px 0 22px}nav button{font-size:.8rem;text-align:left}nav button[aria-current]{border-color:var(--mint);color:var(--mint)}nav small{display:block;color:var(--muted)}dialog{width:min(465px,92vw);background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:20px}dialog::backdrop{background:#080a14bb}dialog p{margin:9px 0 17px}.quiz{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}.quiz button{margin:6px 0;width:100%;text-align:left}[hidden]{display:none!important}.warning{position:absolute;inset:30% 10% auto;text-align:center}.progress{height:5px;background:#30374e}.progress div{height:100%;background:var(--mint);transition:width .15s}
 @media(max-width:770px){.grid{grid-template-columns:1fr}header small{display:none}.stage canvas{height:clamp(255px,54vw,360px)}nav button{padding:6px;font-size:.72rem}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .challenge-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.challenge-nav a{color:var(--muted);text-decoration:none;padding:5px 10px;border:1px solid var(--line);border-radius:8px;font-size:.81rem;font-weight:750}.challenge-nav a[aria-current]{color:var(--mint);border-color:var(--mint)}.challenge-nav a[aria-disabled=true]{opacity:.55;cursor:default}.next-challenge{display:inline-block;margin-top:12px;padding:8px 12px;border-radius:8px;background:var(--mint);color:#11252a;font-weight:800;text-decoration:none}.contact-status{margin:0 0 8px;font-weight:750;font-size:.85rem;color:var(--mint)}
+header .header-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px}.student-guide{width:min(720px,94vw);max-height:88vh;max-height:88dvh;padding:0;overflow:auto}.guide-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;position:sticky;top:0;background:var(--panel);border-bottom:1px solid var(--line);z-index:1}.guide-body{padding:8px 18px 20px}.guide-body>p{margin:8px 0;font-size:.92rem}.guide-level{border-top:1px solid var(--line);margin-top:16px}.guide-level h3{margin:10px 0 2px;color:var(--mint);font-size:1rem}.guide-level small{font-size:.77rem;color:var(--muted);margin-left:.3em}.guide-level details{margin:0;padding:7px 0;border:0}.guide-level details+details{border-top:1px solid var(--line)}.guide-level details p{margin-left:1em}.guide-head h2{flex:1}
 </style>
 </head>
 <body>
-<header><div><span aria-hidden="true">⚙</span> Poleas Menesianas</div><small>Taller de inventores</small><button type="button" class="compact" id="sound" aria-pressed="false">Sonido apagado</button></header>
+<header><div><span aria-hidden="true">⚙</span> Poleas Menesianas</div><small>Taller de inventores</small><div class="header-actions"><button type="button" class="compact" id="guideOpen">Guía de retos</button><button type="button" class="compact" id="sound" aria-pressed="false">Sonido apagado</button></div></header>
 <main>
 <div class="hero"><div class="eyebrow" id="challengeRank">Aprendiz de mecánica · Reto 1 de 3</div><h1 id="challengeTitle">Polea y correa</h1><p id="challengeGoal">Haz que la polea conducida gire <strong>el doble de rápido</strong> que la motriz y <strong>en el mismo sentido</strong>.</p></div>
 <div class="challenge-nav" role="navigation" aria-label="Retos del taller"><a id="link1" href="?reto=1" aria-current="page">1 · Polea y correa</a><a id="link2" aria-disabled="true">2 · Ruedas de fricción</a><a id="link3" aria-disabled="true">3 · Engranajes</a><a id="link4" aria-disabled="true">4 · Torno</a><a id="link5" aria-disabled="true">5 · Piñón y cremallera</a><a id="link6" aria-disabled="true">6 · Tornillo y tuerca</a></div>
@@ -65,6 +66,33 @@ nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:13px 0 22px}
 </main>
 <dialog id="confirm"><h2>¿Entregar este montaje?</h2><p id="confirmationText"></p><form method="dialog" class="actions"><button value="cancel" autofocus>Seguir probando</button><button class="primary" value="submit">Sí, entregar</button></form></dialog>
 <dialog id="levelDialog"><h2>Aprendiz de mecánica</h2><p id="levelDetails"></p><form method="dialog"><button>Cerrar</button></form></dialog>
+<dialog id="studentGuide" class="student-guide" aria-labelledby="studentGuideTitle">
+<div class="guide-head"><h2 id="studentGuideTitle">Guía de retos</h2><form method="dialog"><button class="compact" autofocus>Cerrar guía</button></form></div>
+<div class="guide-body">
+<p>Elige las piezas, gira la manivela y observa los medidores. Puedes hacer todas las pruebas que quieras. Solo cuenta un intento cuando pulsas <strong>Entregar intento</strong> y confirmas.</p>
+<p>El primer acierto vale <strong>10 puntos</strong>. Cada fallo oficial resta un punto, con un mínimo de 1. Para desbloquear el siguiente reto, resuelve el montaje y contesta bien la pregunta de comprensión. El tiempo es informativo.</p>
+<p>Esta versión guarda tu avance en el navegador. Si cambias de dispositivo o borras los datos del sitio, el progreso no viaja contigo.</p>
+<section class="guide-level" aria-labelledby="guideBasic">
+<h3 id="guideBasic">Aprendiz de mecánica <small>50 %</small></h3>
+<details id="guide1"><summary>1. Polea y correa</summary><p>La polea <strong>motriz</strong> es la que recibe el giro de la manivela. La correa lleva ese movimiento a la polea <strong>conducida</strong>. Tu objetivo es que la conducida gire <strong>el doble de rápido y en el mismo sentido</strong>.</p><p>Cambia los diámetros y prueba con la correa recta, cruzada o retirada. Da una vuelta a la motriz y comprueba cuántas vueltas da la conducida y hacia dónde gira.</p></details>
+<details id="guide2"><summary>2. Ruedas de fricción</summary><p>Las ruedas se mueven por el contacto entre sus bordes. Con una motriz de <strong>10 cm</strong>, consigue que la conducida gire <strong>a la mitad de velocidad y en sentido contrario</strong>.</p><p>Ajusta el diámetro de la conducida y separa o acerca las ruedas. Compara los medidores con las ruedas separadas, en contacto firme y con deslizamiento.</p></details>
+<details id="guide3"><summary>3. Engranajes</summary><p>Los dientes de un engranaje empujan a los del siguiente. Consigue que la salida gire <strong>a un tercio de la velocidad de entrada</strong>. El sentido puede ser cualquiera.</p><p>Cambia el número de dientes de ambas ruedas. Prueba el mismo montaje con y sin una rueda intermedia y compara qué ocurre con la velocidad y con el sentido de salida.</p></details>
+</section>
+<section class="guide-level" aria-labelledby="guideTech">
+<h3 id="guideTech">Técnico de taller <small>30 %</small></h3>
+<details id="guide4"><summary>4. Torno</summary><p>El tambor recoge o suelta cuerda al girar. Tu misión es <strong>elevar la carga 20 cm con dos vueltas de manivela</strong>.</p><p>Elige el perímetro del tambor y el lado por el que sale la cuerda. Si la carga baja 20 cm, has acertado la distancia y te queda corregir el sentido del movimiento.</p></details>
+<details id="guide5"><summary>5. Piñón y cremallera</summary><p>El piñón es la rueda dentada. Sus dientes empujan la cremallera, que es una barra dentada unida a la puerta. Haz que la puerta recorra <strong>12 cm con una vuelta</strong>, en cualquiera de los dos sentidos.</p><p>Cambia el número de dientes y el paso, que es la distancia entre dos dientes consecutivos. Prueba distintas combinaciones y compara el desplazamiento que marca el medidor.</p></details>
+<details id="guide6"><summary>6. Tornillo y tuerca</summary><p>La guía impide que la tuerca gire. Cuando das vueltas al tornillo, la rosca obliga a la tuerca a desplazarse. Haz que recorra <strong>6 mm en tres vueltas</strong>, hacia cualquiera de los extremos.</p><p>Prueba el paso de rosca, que es la separación entre dos crestas vecinas, y el número de entradas, que indica cuántas hélices forman la rosca. Cambia una opción cada vez y compara el avance.</p></details>
+<details id="guide7"><summary>7. Tornillo sin fin y corona <small>Próximamente</small></summary><p>El tornillo sin fin empuja los dientes de la corona al girar. El objetivo será conseguir que <strong>la corona dé una vuelta por cada 30 vueltas del tornillo</strong>.</p><p>Podrás ajustar las entradas del tornillo y los dientes de la corona. Observa cuánto avanza en las primeras vueltas para anticipar si el montaje va bien.</p></details>
+</section>
+<section class="guide-level" aria-labelledby="guideMaster">
+<h3 id="guideMaster">Maestro de mecanismos <small>20 %</small></h3>
+<details id="guide8"><summary>8. Leva excéntrica <small>Próximamente</small></summary><p>El disco gira alrededor de un eje situado fuera de su centro. Al girar, empuja el seguidor hacia arriba y hacia abajo. Tu objetivo será conseguir una <strong>carrera de 8 cm</strong>.</p><p>La carrera es la diferencia entre la altura máxima y la mínima del seguidor. Observa las dos durante una vuelta completa del disco.</p></details>
+<details id="guide9"><summary>9. Leva ovoide <small>Próximamente</small></summary><p>El perfil de la leva empuja un brazo que bascula alrededor de un eje. Tu reto será conseguir que el brazo alcance una <strong>inclinación máxima de 30°</strong>.</p><p>Observa la inclinación durante una vuelta entera. Fíjate en qué parte de la leva toca el brazo en el momento en que más se levanta.</p></details>
+<details id="guide10"><summary>10. Manivela, biela y corredera <small>Próximamente</small></summary><p>La manivela gira y la biela transmite ese movimiento a una corredera, como el pistón de un motor. Con una biela de <strong>15 cm</strong>, tendrás que conseguir una <strong>carrera de 10 cm</strong>.</p><p>Ajusta el radio de la manivela y observa los dos puntos donde el pistón cambia de sentido. La distancia entre ellos es la carrera.</p></details>
+</section>
+</div>
+</dialog>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
@@ -105,6 +133,11 @@ const screwScale = .61;
 const screwLength = 36;
 const screwCrankDepth = 19;
 const storageKey = keyFor(challenge);
+$('guideOpen').onclick = () => {
+  $('guide' + challenge).open = true;
+  $('studentGuide').showModal();
+};
+
 const driverTeeth = [12,16,20,24];
 const drivenTeeth = [24,36,48,60];
 const idlerTeeth = 16;
